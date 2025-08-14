@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: your-app-name
+  cloud:
+    vault:
+      host: your-vault-server
+      port: 8200
+      scheme: https
+      authentication: cert
+      ssl:
+        key-store: classpath:client-cert.p12
+        key-store-password: keystore-password
+        key-store-type: PKCS12
+        trust-store: classpath:truststore.jks
+        trust-store-password: truststore-password
+        trust-store-type: JKS
+      kv:
+        enabled: true
+        backend: secret
+        default-context: ${spring.application.name}
+      config:
+        lifecycle:
+          enabled: true
+        order: -10
